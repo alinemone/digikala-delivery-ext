@@ -2359,6 +2359,6 @@ input[type='radio'] {
 	background: var(--sg-canvas);
 }
 
-html.sg-fonts-ready {
-	--sg-font: 'Vazirmatn', sans-serif;
+body {
+	font-family: var(--sg-font);
 }

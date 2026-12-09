@@ -10,7 +10,5 @@
 	}
 	var face = new FontFace('Vazirmatn', bytes.buffer, { weight: '100 900', style: 'normal', display: 'swap' });
 	document.fonts.add(face);
-	face.load().then(function () {
-		document.documentElement.classList.add('sg-fonts-ready');
-	}).catch(function () {});
+	face.load().catch(function () {});
 })();
