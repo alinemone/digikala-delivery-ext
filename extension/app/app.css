@@ -2306,3 +2306,9 @@ input[type='radio'] {
 		top: 72px;
 	}
 }
+
+.sg-label-markets {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 8px 12px;
+}

@@ -484,7 +484,8 @@
 			}
 			filter.start_date = body.start_date;
 			filter.end_date = body.end_date;
-			filter.market_names = [MARKET];
+			var markets = (body.market_names || []).filter(function (name) { return /^[a-z_]{2,20}$/.test(name); });
+			filter.market_names = markets.length ? markets : [MARKET];
 		}
 		var template = LABEL_TEMPLATES.indexOf(body.template) > -1 ? body.template : 'invoice_new';
 		return call('POST', '/v1/parcels/generate-label', {

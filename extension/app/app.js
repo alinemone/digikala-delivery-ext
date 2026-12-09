@@ -710,6 +710,18 @@
 		}).join('');
 	}
 
+	var LABEL_MARKETS = [
+		['digikala', 'دیجی‌کالا'], ['basalam', 'باسلام'], ['snappshop', 'اسنپ‌شاپ'], ['mixin', 'میکسین'],
+		['instagram', 'اینستاگرام'], ['telegram', 'تلگرام'], ['eitaa', 'ایتا'], ['bale', 'بله'],
+		['website', 'وب‌سایت شخصی'], ['other', 'سایر']
+	];
+
+	function labelMarkets() {
+		return '<div class="sg-label-markets">' + LABEL_MARKETS.map(function (market) {
+			return '<label class="sg-check"><input type="checkbox" name="market_names" value="' + market[0] + '"' + (market[0] === 'digikala' ? ' checked' : '') + '> ' + esc(market[1]) + '</label>';
+		}).join('') + '</div>';
+	}
+
 	function printLabels(parcelIds, button, scope) {
 		parcelIds = (parcelIds || []).filter(Boolean);
 		scope = scope || {};
@@ -731,7 +743,8 @@
 				? '<div><h4 class="sg-label-h">فیلتر تاریخ</h4><div class="sg-grid sg-grid--pair sg-label-dates">' +
 					field('از', '<div class="sg-date"><input class="sg-input sg-ltr" name="start" inputmode="numeric" placeholder="۱۴۰۵/۰۷/۰۱" value="' + esc(todayJalali(7)) + '">' + ICON.calendar + '</div>', { name: 'start_date' }) +
 					field('تا', '<div class="sg-date"><input class="sg-input sg-ltr" name="end" inputmode="numeric" placeholder="۱۴۰۵/۰۷/۲۰" value="' + esc(today) + '">' + ICON.calendar + '</div>', { name: 'end_date' }) +
-					'</div></div>'
+					'</div></div>' +
+					'<div><h4 class="sg-label-h">بستر فروش</h4>' + labelMarkets() + '</div>'
 				: '') +
 			'<div><h4 class="sg-label-h">اندازه برچسب</h4><div class="sg-label-sizes">' + labelSizes(template) + '</div></div>' +
 			'<label class="sg-check"><input type="checkbox" name="with_products"' + (saved.with_products ? ' checked' : '') + '> لیست محصولات هم روی برچسب چاپ بشه</label>' +
@@ -755,6 +768,11 @@
 				}
 				if (start > end) {
 					showErrors({ message: 'تاریخ شروع بعد از تاریخ پایان است.', errors: [{ location: 'start_date', message: 'بعد از تاریخ پایان است.' }] }, m.el);
+					return;
+				}
+				body.market_names = $$('input[name=market_names]:checked', m.el).map(function (input) { return input.value; });
+				if (!body.market_names.length) {
+					showErrors({ message: 'حداقل یک بستر فروش رو انتخاب کن.', errors: [] }, m.el);
 					return;
 				}
 				body.start_date = start + 'T00:00:00';
