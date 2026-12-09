@@ -1,8 +1,8 @@
 {
-  "version": "0.3.3",
+  "version": "0.3.4",
   "min_shell": "0.2.0",
   "files": [
-    "fonts.css",
+    "fonts.js",
     "app.css",
     "config.js",
     "bridge.js",
