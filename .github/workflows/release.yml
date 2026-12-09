@@ -1,0 +1,27 @@
+name: Release extension zip
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check manifest version matches tag
+        run: |
+          version=$(jq -r .version extension/manifest.json)
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "manifest $version != tag $GITHUB_REF_NAME"; exit 1; }
+      - name: Build zip
+        run: |
+          mkdir -p dist/digikala-delivery-ext
+          cp -r extension/. dist/digikala-delivery-ext/
+          cd dist && zip -r digikala-delivery-ext.zip digikala-delivery-ext
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/digikala-delivery-ext.zip
+          generate_release_notes: true

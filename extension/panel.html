@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سلام‌گیت</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="update" hidden>
+    <span>نسخهٔ جدید سلام‌گیت آماده است.</span>
+    <button id="apply-update" type="button">به‌روزرسانی</button>
+  </div>
+  <iframe id="app" title="سلام‌گیت" allow="clipboard-write"></iframe>
+  <div id="fallback" hidden>
+    <img src="icons/128.png" width="64" height="64" alt="">
+    <p>بارگذاری سلام‌گیت انجام نشد.</p>
+    <button id="retry" type="button">تلاش دوباره</button>
+  </div>
+  <script src="config.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

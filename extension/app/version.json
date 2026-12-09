@@ -1,0 +1,13 @@
+{
+  "version": "0.3.0",
+  "min_shell": "0.2.0",
+  "files": [
+    "fonts.css",
+    "app.css",
+    "config.js",
+    "bridge.js",
+    "digikala.js",
+    "backend.js",
+    "app.js"
+  ]
+}

@@ -1,0 +1,77 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #f5f6f8;
+  font-family: Tahoma, sans-serif;
+}
+
+#app {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#fallback {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  color: #1f2125;
+  background: #f5f6f8;
+}
+
+#fallback[hidden] {
+  display: none;
+}
+
+#retry {
+  padding: 10px 20px;
+  border: 0;
+  border-radius: 6px;
+  background: #1c2575;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+#app {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+}
+
+#update {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1c2575;
+  color: #fff;
+  font-size: 13px;
+}
+
+#update[hidden] {
+  display: none;
+}
+
+#apply-update {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: #1c2575;
+  font: inherit;
+  cursor: pointer;
+}
