@@ -1580,8 +1580,7 @@
 		var missing = context.missing || [];
 		var externalField = isDigikala ? '' : (draft.id
 			? (draft.external_id ? '<div class="sg-kv"><dt>شناسهٔ مرسوله در دیجی‌کالا</dt><dd dir="ltr">' + esc(draft.external_id) + '</dd></div>' : '')
-			: field('شناسهٔ مرسوله در دیجی‌کالا', '<input class="sg-input sg-ltr" name="external_id" inputmode="numeric" placeholder="اختیاری" value="' + esc(draft.external_id || '') + '">',
-				{ name: 'external_id', hint: 'اگه این مرسوله برای یک سفارش دیجی‌کالاست، شناسهٔ مرسوله‌اش رو وارد کن تا به همون سفارش وصل بشه.' }));
+			: '');
 
 		root.innerHTML =
 			nav(navKey) +
