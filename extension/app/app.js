@@ -717,9 +717,38 @@
 	];
 
 	function labelMarkets() {
-		return '<div class="sg-label-markets">' + LABEL_MARKETS.map(function (market) {
-			return '<label class="sg-check"><input type="checkbox" name="market_names" value="' + market[0] + '"' + (market[0] === 'digikala' ? ' checked' : '') + '> ' + esc(market[1]) + '</label>';
-		}).join('') + '</div>';
+		return '<div class="sg-multi" data-multi>' +
+			'<button type="button" class="sg-input sg-multi__toggle" data-multi-toggle aria-haspopup="listbox" aria-expanded="false"><span data-multi-summary>دیجی‌کالا</span>' + svg(16, '<path d="M6 9l6 6 6-6"/>', ' stroke-width="2"') + '</button>' +
+			'<div class="sg-multi__menu" role="listbox" aria-multiselectable="true" hidden>' + LABEL_MARKETS.map(function (market) {
+				return '<label class="sg-check sg-multi__option"><input type="checkbox" name="market_names" value="' + market[0] + '"' + (market[0] === 'digikala' ? ' checked' : '') + '> ' + esc(market[1]) + '</label>';
+			}).join('') + '</div></div>';
+	}
+
+	function bindMultiSelect(scope) {
+		var box = $('[data-multi]', scope);
+		if (!box) {
+			return;
+		}
+		var toggle = $('[data-multi-toggle]', box);
+		var menu = $('.sg-multi__menu', box);
+		var summary = $('[data-multi-summary]', box);
+		function render() {
+			var names = $$('input:checked', menu).map(function (input) { return input.parentNode.textContent.trim(); });
+			summary.textContent = !names.length ? 'انتخاب بستر فروش' : (names.length <= 2 ? names.join('، ') : fa(names.length) + ' بستر فروش');
+			summary.classList.toggle('sg-multi__placeholder', !names.length);
+		}
+		function setOpen(open) {
+			menu.hidden = !open;
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		}
+		on(toggle, 'click', function () { setOpen(menu.hidden); });
+		$$('input', menu).forEach(function (input) { on(input, 'change', render); });
+		on(scope, 'click', function (e) {
+			if (!menu.hidden && !box.contains(e.target)) {
+				setOpen(false);
+			}
+		});
+		render();
 	}
 
 	function printLabels(parcelIds, button, scope) {
@@ -753,6 +782,7 @@
 		);
 
 		$$('.sg-date input', m.el).forEach(attachDatePicker);
+		bindMultiSelect(m.el);
 
 		on($('[data-go]', m.el), 'click', function (e) {
 			var body = {
