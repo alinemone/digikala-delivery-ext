@@ -3,7 +3,7 @@
   "name": "سلام‌هاب: ارسال سفارش‌های دیجی‌کالا",
   "short_name": "سلام‌هاب",
   "description": "ارسال سفارش‌های «ارسال توسط فروشنده» دیجی‌کالا با پست از سلام‌هاب؛ استعلام قیمت، پرداخت و چاپ برچسب پستی از پنل کناری",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "minimum_chrome_version": "116",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvh8kSjRy/DxA7xwJRgqqItmhZPdjbaUcB9MErzzwcdCaZjgEUZvtBZmzOxULNNpMYeCxl99SPRntCll7dHREvBycxf0PA75XB8kJV2lxbh+S/FKTrW1Ty6HXehplxpfA/5CciMfwqGaAEjC2C+h6oFa5PmnQmTeqT4RnG6sjbiuDxqqwl9dUZt7wLQD1pHY/TKG/XiY0rlFQiRZDjcI9qaBW0p7SYvIJxC7ZyEyIQxt6x9nhLe25p5Xmj2TrICnc95eun8L9aJrIUMp8j6g20OS403t1i+Ousm9vKdWbMA2YAC0KjTNpZdrv/8TTtPeas5tzSvKJOcIxYSeRzmKsVQIDAQAB",
   "permissions": [
