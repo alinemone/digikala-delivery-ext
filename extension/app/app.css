@@ -2358,3 +2358,7 @@ input[type='radio'] {
 .sg-multi__option:hover {
 	background: var(--sg-canvas);
 }
+
+html.sg-fonts-ready {
+	--sg-font: 'Vazirmatn', sans-serif;
+}
